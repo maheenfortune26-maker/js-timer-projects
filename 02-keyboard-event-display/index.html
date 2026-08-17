@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Keyboard Event Display</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <h1>Keyboard Events</h1>
+  <p class="subtitle">Press any key — it's captured using <code>keydown</code> event listeners</p>
+
+  <!-- Visual key display -->
+  <div class="key-visual" id="keyVisual">
+    <span class="key-char" id="keyChar">?</span>
+    <span class="key-label">press a key</span>
+  </div>
+
+  <!-- Dynamic table injected by JS -->
+  <div class="table-wrapper">
+    <table id="keyTable">
+      <thead>
+        <tr>
+          <th>#</th>
+          <th>Key</th>
+          <th>Key Code</th>
+          <th>Timestamp</th>
+        </tr>
+      </thead>
+      <tbody id="tableBody">
+        <!-- Rows injected here dynamically -->
+      </tbody>
+    </table>
+  </div>
+
+  <p class="hint">Space key is detected but not added to the table (conditional check)</p>
+  <button class="clear-btn" id="clearBtn">Clear Table</button>
+
+  <script src="script.js"></script>
+</body>
+</html>
