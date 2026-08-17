@@ -1,0 +1,145 @@
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+body {
+  min-height: 100vh;
+  background: #0f0e17;
+  font-family: 'Segoe UI', sans-serif;
+  color: #fffffe;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 40px 20px;
+}
+
+h1 {
+  font-size: 2rem;
+  font-weight: 800;
+  color: #a7c4f5;
+  margin-bottom: 6px;
+  letter-spacing: -1px;
+}
+
+.subtitle {
+  color: rgba(255,255,255,0.4);
+  font-size: 0.9rem;
+  margin-bottom: 36px;
+}
+
+/* Big key display */
+.key-visual {
+  width: 160px;
+  height: 160px;
+  border-radius: 24px;
+  border: 3px solid #a7c4f5;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 30px;
+  background: #1a1a2e;
+  transition: all 0.1s;
+}
+
+.key-visual .key-char {
+  font-size: 4rem;
+  font-weight: 900;
+  color: #a7c4f5;
+  line-height: 1;
+}
+
+.key-visual .key-label {
+  font-size: 0.7rem;
+  color: rgba(255,255,255,0.4);
+  margin-top: 6px;
+  text-transform: uppercase;
+  letter-spacing: 2px;
+}
+
+.key-visual.flash {
+  background: #a7c4f5;
+  border-color: #fff;
+}
+.key-visual.flash .key-char { color: #0f0e17; }
+.key-visual.flash .key-label { color: rgba(0,0,0,0.5); }
+
+/* Table */
+.table-wrapper {
+  width: 100%;
+  max-width: 560px;
+  background: rgba(255,255,255,0.04);
+  border-radius: 16px;
+  overflow: hidden;
+  border: 1px solid rgba(255,255,255,0.1);
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+thead th {
+  background: rgba(167, 196, 245, 0.15);
+  padding: 14px 18px;
+  text-align: left;
+  font-size: 0.75rem;
+  text-transform: uppercase;
+  letter-spacing: 1.5px;
+  color: #a7c4f5;
+  border-bottom: 1px solid rgba(255,255,255,0.1);
+}
+
+tbody tr {
+  border-bottom: 1px solid rgba(255,255,255,0.05);
+  transition: background 0.2s;
+}
+
+tbody tr:last-child { border-bottom: none; }
+tbody tr:hover { background: rgba(167, 196, 245, 0.07); }
+
+tbody tr.new-row td { animation: highlight 0.5s ease; }
+
+@keyframes highlight {
+  from { background: rgba(167, 196, 245, 0.3); }
+  to   { background: transparent; }
+}
+
+tbody td {
+  padding: 12px 18px;
+  font-size: 0.9rem;
+  color: rgba(255,255,255,0.8);
+}
+
+.key-cell {
+  font-family: 'Courier New', monospace;
+  font-weight: 700;
+  font-size: 1rem;
+  color: #a7c4f5;
+}
+
+.code-cell {
+  color: rgba(255,255,255,0.5);
+  font-family: 'Courier New', monospace;
+  font-size: 0.82rem;
+}
+
+.hint {
+  margin-top: 22px;
+  font-size: 0.8rem;
+  color: rgba(255,255,255,0.3);
+}
+
+.clear-btn {
+  margin-top: 18px;
+  padding: 8px 24px;
+  border: 1px solid rgba(255,255,255,0.2);
+  background: transparent;
+  color: rgba(255,255,255,0.5);
+  border-radius: 50px;
+  cursor: pointer;
+  font-size: 0.85rem;
+  transition: all 0.2s;
+}
+.clear-btn:hover {
+  border-color: #a7c4f5;
+  color: #a7c4f5;
+}
