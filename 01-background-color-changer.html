@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Background Color Changer</title>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    body {
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      font-family: 'Segoe UI', sans-serif;
+      background-color: #1a1a2e;
+      transition: background-color 0.4s ease;
+    }
+
+    .card {
+      background: rgba(255, 255, 255, 0.12);
+      backdrop-filter: blur(12px);
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      border-radius: 20px;
+      padding: 40px 50px;
+      text-align: center;
+      box-shadow: 0 8px 32px rgba(0,0,0,0.3);
+      max-width: 420px;
+      width: 90%;
+    }
+
+    h1 {
+      color: #fff;
+      font-size: 1.6rem;
+      font-weight: 700;
+      margin-bottom: 8px;
+      letter-spacing: -0.5px;
+    }
+
+    .subtitle {
+      color: rgba(255,255,255,0.6);
+      font-size: 0.9rem;
+      margin-bottom: 30px;
+    }
+
+    .color-display {
+      font-size: 2rem;
+      font-weight: 800;
+      letter-spacing: 2px;
+      color: #fff;
+      background: rgba(0,0,0,0.25);
+      border-radius: 12px;
+      padding: 16px 20px;
+      margin-bottom: 28px;
+      font-family: 'Courier New', monospace;
+      min-height: 70px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .buttons {
+      display: flex;
+      gap: 14px;
+      justify-content: center;
+    }
+
+    button {
+      padding: 12px 32px;
+      border: none;
+      border-radius: 50px;
+      font-size: 1rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: transform 0.15s, opacity 0.15s;
+      letter-spacing: 0.5px;
+    }
+
+    button:hover { transform: translateY(-2px); opacity: 0.9; }
+    button:active { transform: scale(0.97); }
+
+    #startBtn {
+      background: linear-gradient(135deg, #00c6ff, #0072ff);
+      color: #fff;
+    }
+
+    #stopBtn {
+      background: linear-gradient(135deg, #f7971e, #ff5f6d);
+      color: #fff;
+    }
+
+    .status {
+      margin-top: 20px;
+      font-size: 0.85rem;
+      color: rgba(255,255,255,0.5);
+      min-height: 20px;
+    }
+
+    .status.running { color: #6effa0; }
+    .status.stopped { color: #ff8a80; }
+  </style>
+</head>
+<body>
+
+  <div class="card">
+    <h1>Color Changer</h1>
+    <p class="subtitle">Changes background every second using <code>setInterval</code></p>
+
+    <div class="color-display" id="colorDisplay">#1a1a2e</div>
+
+    <div class="buttons">
+      <button id="startBtn">▶ Start</button>
+      <button id="stopBtn">■ Stop</button>
+    </div>
+
+    <p class="status" id="status">Click Start to begin</p>
+  </div>
+
+  <script>
+    // Store the interval ID so we can clear it later
+    let intervalId = null;
+
+    // Generate a random 6-digit hex color
+    function getRandomHexColor() {
+      let color = "#";
+      const hexChars = "0123456789ABCDEF";
+      for (let i = 0; i < 6; i++) {
+        color += hexChars[Math.floor(Math.random() * 16)];
+      }
+      return color;
+    }
+
+    // Apply a new random color to the body background
+    function changeColor() {
+      const newColor = getRandomHexColor();
+      document.body.style.backgroundColor = newColor;
+      document.getElementById("colorDisplay").textContent = newColor;
+    }
+
+    // Start button: only start if no interval is already running
+    document.getElementById("startBtn").addEventListener("click", function () {
+      if (intervalId !== null) return; // prevent stacking multiple intervals
+
+      changeColor(); // immediate first change
+      intervalId = setInterval(changeColor, 1000);
+
+      const status = document.getElementById("status");
+      status.textContent = "Running... changing every 1 second";
+      status.className = "status running";
+    });
+
+    // Stop button: clear the interval and reset the ID to null
+    document.getElementById("stopBtn").addEventListener("click", function () {
+      if (intervalId === null) return;
+
+      clearInterval(intervalId);
+      intervalId = null; // important: nullify so start check works correctly
+
+      const status = document.getElementById("status");
+      status.textContent = "Stopped. Click Start to resume.";
+      status.className = "status stopped";
+    });
+  </script>
+
+</body>
+</html>
